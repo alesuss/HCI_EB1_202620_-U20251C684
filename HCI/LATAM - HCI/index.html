@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATAM Conecta - Solución UX/UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navegación entre las tres interfaces -->
+  <nav class="top-nav" aria-label="Navegación de segmentos">
+    <button class="nav-btn active" onclick="openTab('corp', this)">1. Corporativo</button>
+    <button class="nav-btn" onclick="openTab('fam', this)">2. Familiar</button>
+    <button class="nav-btn" onclick="openTab('nov', this)">3. Novel / Adulto Mayor</button>
+  </nav>
+
+  <main class="device-frame">
+
+    <!-- ================= SEGMENTO 1: VIAJERO CORPORATIVO ================= -->
+    <section id="tab-corp" class="view-section active">
+      <header class="header-box">
+        <div class="header-bar">
+          <span class="logo-text">LATAM CONECTA</span>
+          <span class="pill-badge">Black • 124,500 Millas</span>
+        </div>
+        <h2>Hola, Carlos</h2>
+        <p class="header-subtitle">Panel rápido para tu viaje ejecutivo</p>
+      </header>
+
+      <div class="main-body">
+        <!-- IA Predictiva con aprobación explícita -->
+        <div class="ai-panel" id="corp-ai-card">
+          <span class="ai-label">IA Predictiva • Control de Conexión</span>
+          <p class="ai-text">
+            <strong>Demora detectada (+40 min)</strong> por tráfico aéreo. Preparamos el vuelo <strong>LA 2045 (18:30)</strong> sin costo adicional para asegurar tu conexión.
+          </p>
+          <div class="action-row">
+            <button class="btn-accent" onclick="acceptFlightChange()">Aceptar nuevo vuelo</button>
+            <button class="btn-secondary" onclick="keepCurrentFlight()">Mantener actual</button>
+          </div>
+        </div>
+
+        <div id="corp-msg" class="alert-success"></div>
+
+        <!-- One-Tap Hub -->
+        <div class="card">
+          <div class="card-header-flex">
+            <span class="card-heading">Próximo Vuelo • LA 2031</span>
+            <span id="flight-status-label" class="status-delayed">Demorado</span>
+          </div>
+
+          <div class="route-display">
+            <div>
+              <div class="iata">LIM</div>
+              <div class="city-name">Lima</div>
+            </div>
+            <div class="flight-duration">✈ 5h 40m</div>
+            <div class="text-right">
+              <div class="iata">MIA</div>
+              <div class="city-name">Miami</div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div>
+              <div class="info-caption">Hora</div>
+              <div class="info-data" id="flight-hour">17:50</div>
+            </div>
+            <div>
+              <div class="info-caption">Puerta</div>
+              <div class="info-data">B14</div>
+            </div>
+            <div>
+              <div class="info-caption">Asiento</div>
+              <div class="info-data">2A (Pasillo)</div>
+            </div>
+          </div>
+
+          <button class="btn-accent" onclick="alert('Mostrando Pase de Abordar QR y acceso a Salón VIP LATAM')">
+            Ver Pase de Abordar QR
+          </button>
+        </div>
+
+        <!-- Millas y Beneficios -->
+        <div class="card">
+          <div class="card-heading">Beneficios LATAM Pass</div>
+          <p class="muted-text">
+            Dispones de <strong>2 cupones de Upgrade de cabina</strong> listos para usar en este tramo.
+          </p>
+          <button class="btn-secondary full-width" onclick="alert('Solicitud de Upgrade registrada correctamente.')">
+            Canjear Upgrade en 1 toque
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEGMENTO 2: PLANIFICADOR FAMILIAR ================= -->
+    <section id="tab-fam" class="view-section">
+      <header class="header-box">
+        <div class="header-bar">
+          <span class="logo-text">LATAM CONECTA</span>
+          <span class="pill-badge">Paso 2 de 3</span>
+        </div>
+        <h2>Viaje Familiar: LIM → CUZ</h2>
+        <p class="header-subtitle">4 Pasajeros (2 Adultos, 2 Niños)</p>
+      </header>
+
+      <div class="main-body">
+        <!-- IA Optimizadora con edición granular -->
+        <div class="ai-panel">
+          <span class="ai-label">Asistente IA Familiar</span>
+          <p class="ai-text-sm">
+            Recomendación: La <strong>Tarifa Plus</strong> incluye 4 maletas de 23 kg y asientos juntos sin cargos sorpresa al llegar al aeropuerto. Puedes cambiarlo manualmente abajo.
+          </p>
+        </div>
+
+        <!-- Comparador Transparente -->
+        <div class="card">
+          <div class="card-heading">1. Comparador transparente de tarifas</div>
+          <div class="fares-container">
+            <div class="fare-card" id="card-light" onclick="chooseFare('light', 620)">
+              <strong>Tarifa Light</strong>
+              <p class="fare-details">
+                ✓ Mochila personal<br>
+                ✕ Sin maleta bodega<br>
+                ✕ Sin cambios gratis
+              </p>
+              <strong class="price-brand">$620 USD</strong>
+            </div>
+
+            <div class="fare-card selected" id="card-plus" onclick="chooseFare('plus', 850)">
+              <strong>Tarifa Plus ★</strong>
+              <p class="fare-details">
+                ✓ Maleta bodega 23kg<br>
+                ✓ Asientos juntos<br>
+                ✓ 1 cambio sin multa
+              </p>
+              <strong class="price-accent">$850 USD</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa de Asientos Contiguos -->
+        <div class="card">
+          <div class="card-heading">2. Asientos juntos (Fila 12)</div>
+          <p class="helper-caption">Toca los asientos para ajustar la ubicación familiar:</p>
+          <div class="seats-grid">
+            <div class="seat-box selected" onclick="toggleSeatBox(this)">12A Papá</div>
+            <div class="seat-box selected" onclick="toggleSeatBox(this)">12B Hijo 1</div>
+            <div class="seat-box selected" onclick="toggleSeatBox(this)">12C Hijo 2</div>
+            <div class="seat-box selected" onclick="toggleSeatBox(this)">12D Mamá</div>
+            <div class="seat-box occupied">13A Ocup.</div>
+            <div class="seat-box occupied">13B Ocup.</div>
+            <div class="seat-box" onclick="toggleSeatBox(this)">13C Libre</div>
+            <div class="seat-box" onclick="toggleSeatBox(this)">13D Libre</div>
+          </div>
+        </div>
+
+        <!-- Resumen Final Transparente -->
+        <div class="card summary-bar">
+          <div class="summary-row">
+            <span>Total Final (Impuestos y equipaje incluidos):</span>
+            <strong id="family-price" class="total-amount">$850 USD</strong>
+          </div>
+          <button class="btn-accent" onclick="alert('Tarifa y asientos bloqueados. Pasando a pago seguro.')">
+            Continuar al Pago
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEGMENTO 3: NOVEL / ADULTO MAYOR ================= -->
+    <section id="tab-nov" class="view-section">
+      <header class="header-box">
+        <div class="header-bar">
+          <span class="logo-text">LATAM FÁCIL</span>
+          <button class="pill-badge pointer" onclick="toggleTextScale()">
+            A+ Letra Grande
+          </button>
+        </div>
+        <h2>Mi Primer Viaje a Madrid</h2>
+        <p class="security-subtitle">🔒 Tus datos personales y bancarios están cifrados</p>
+      </header>
+
+      <div class="main-body">
+        <!-- Guía Paso a Paso -->
+        <div class="card">
+          <div class="card-heading">Pasos para tu viaje (De casa al avión)</div>
+
+          <div class="checklist-row">
+            <div class="circle-icon bg-ok">✓</div>
+            <div>
+              <strong>1. Pasaporte vigente</strong>
+              <div class="step-subtext">Documento validado correctamente</div>
+            </div>
+          </div>
+
+          <div class="checklist-row priority" id="novel-step-2">
+            <div class="circle-icon bg-accent">!</div>
+            <div>
+              <strong>2. Confirmar asistencia (Check-in)</strong>
+              <div class="step-urgent-text">Pendiente • Presiona el botón rojo abajo</div>
+            </div>
+          </div>
+
+          <div class="checklist-row">
+            <div class="circle-icon bg-brand">3</div>
+            <div>
+              <strong>3. Llegar al aeropuerto 3 horas antes</strong>
+              <div class="step-subtext">Salidas Internacionales • Puerta 4</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asistente IA Guiado -->
+        <div class="ai-panel">
+          <span class="ai-label">Ayuda Guiada Oficial</span>
+          <p class="ai-text">¿Tienes dudas sobre documentos o equipaje?</p>
+          <div class="chips-wrapper">
+            <button class="chip-btn" onclick="showOfficialAnswer('docs')">¿Qué documentos llevo?</button>
+            <button class="chip-btn" onclick="showOfficialAnswer('bag')">¿Qué va en la maleta?</button>
+          </div>
+          <p id="official-reply" class="official-reply-box"></p>
+          <button class="btn-secondary full-width mt-8" onclick="alert('Conectando con un agente humano de soporte...')">
+            Hablar con una persona de ayuda
+          </button>
+        </div>
+
+        <!-- Botón Seguro Anti-Doble Clic -->
+        <div class="card">
+          <button id="novel-btn" class="btn-accent btn-large" onclick="confirmNovelCheckin()">
+            Confirmar Check-in en 1 Clic
+          </button>
+          <p class="center-helper">
+            Solo toca una vez. El sistema bloqueará envíos duplicados.
+          </p>
+          <div id="novel-msg" class="alert-success"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

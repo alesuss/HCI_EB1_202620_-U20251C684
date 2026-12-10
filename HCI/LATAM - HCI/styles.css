@@ -1,0 +1,476 @@
+:root {
+  /* Paleta 60-30-10 */
+  --bg-60: #f4f6f9;         /* 60% Dominante: Blanco / Gris Niebla Claro */
+  --surface-60: #ffffff;
+  --brand-30: #1b0088;      /* 30% Secundario: Azul Índigo Profundo */
+  --brand-30-dark: #110059;
+  --accent-10: #e8114b;     /* 10% Acento: Coral / Magenta Vibrante */
+  --accent-10-hover: #c50d3e;
+  --text-primary: #1e2433;
+  --text-secondary: #5a6478;
+  --border-color: #dce1eb;
+  --status-ok: #0d8a52;
+  --font-multiplier: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  background-color: #dfe4ee;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  font-size: calc(16px * var(--font-multiplier));
+}
+
+/* Barra de navegación entre segmentos */
+.top-nav {
+  width: 100%;
+  background: var(--brand-30-dark);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nav-btn.active {
+  background: var(--accent-10);
+  border-color: var(--accent-10);
+}
+
+/* Contenedor principal responsive */
+.device-frame {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-60);
+  min-height: calc(100vh - 58px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+
+.view-section {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+}
+
+.view-section.active {
+  display: flex;
+}
+
+/* Cabecera 30% */
+.header-box {
+  background: var(--brand-30);
+  color: #ffffff;
+  padding: 20px 18px;
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.logo-text {
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  font-size: 1.05em;
+}
+
+.pill-badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: 600;
+  border: none;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.header-subtitle {
+  font-size: 0.88em;
+  opacity: 0.9;
+}
+
+.security-subtitle {
+  font-size: 0.9em;
+  margin-top: 4px;
+}
+
+.main-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+/* Tarjetas 60% */
+.card {
+  background: var(--surface-60);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(17, 0, 89, 0.04);
+}
+
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-heading {
+  font-size: 1.02em;
+  font-weight: 700;
+  color: var(--brand-30);
+  margin-bottom: 8px;
+}
+
+/* Módulo IA con acento 10% */
+.ai-panel {
+  background: #fff5f8;
+  border-left: 4px solid var(--accent-10);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ai-label {
+  display: inline-block;
+  background: var(--accent-10);
+  color: #ffffff;
+  font-size: 0.72em;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.ai-text {
+  font-size: 0.9em;
+  margin-bottom: 6px;
+}
+
+.ai-text-sm {
+  font-size: 0.88em;
+}
+
+/* Botones 10% */
+.btn-accent {
+  background: var(--accent-10);
+  color: #ffffff;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95em;
+  cursor: pointer;
+  width: 100%;
+}
+
+.btn-accent:hover {
+  background: var(--accent-10-hover);
+}
+
+.btn-accent:disabled {
+  background: #8a94a6;
+  cursor: not-allowed;
+}
+
+.btn-large {
+  padding: 16px;
+  font-size: 1.05em;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--brand-30);
+  border: 1.5px solid var(--brand-30);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88em;
+  cursor: pointer;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.mt-8 {
+  margin-top: 8px;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Pantalla 1: Corporativo */
+.status-delayed {
+  color: var(--accent-10);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.route-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.iata {
+  font-size: 1.65em;
+  font-weight: 800;
+  color: var(--brand-30);
+}
+
+.city-name,
+.flight-duration {
+  font-size: 0.82em;
+  color: var(--text-secondary);
+}
+
+.text-right {
+  text-align: right;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: var(--bg-60);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.info-caption {
+  font-size: 0.75em;
+  color: var(--text-secondary);
+}
+
+.info-data {
+  font-weight: 700;
+  font-size: 1em;
+}
+
+.muted-text {
+  font-size: 0.88em;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+/* Pantalla 2: Familiar */
+.fares-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fare-card {
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.fare-card.selected {
+  border-color: var(--accent-10);
+  background: #fff9fb;
+}
+
+.fare-details {
+  font-size: 0.8em;
+  color: var(--text-secondary);
+  margin: 6px 0;
+}
+
+.price-brand {
+  color: var(--brand-30);
+}
+
+.price-accent {
+  color: var(--accent-10);
+}
+
+.helper-caption {
+  font-size: 0.82em;
+  color: var(--text-secondary);
+}
+
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.seat-box {
+  padding: 10px 4px;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 0.82em;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.seat-box.selected {
+  background: var(--accent-10);
+  color: #ffffff;
+  border-color: var(--accent-10);
+}
+
+.seat-box.occupied {
+  background: #dce1eb;
+  color: #8a94a6;
+  cursor: not-allowed;
+}
+
+.summary-bar {
+  background: var(--brand-30);
+  color: #ffffff;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.total-amount {
+  font-size: 1.3em;
+}
+
+/* Pantalla 3: Novel / Adulto Mayor */
+.checklist-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  margin-bottom: 8px;
+}
+
+.checklist-row.priority {
+  border: 2px solid var(--accent-10);
+  background: #fff5f8;
+}
+
+.circle-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.bg-ok {
+  background: var(--status-ok);
+}
+
+.bg-accent {
+  background: var(--accent-10);
+}
+
+.bg-brand {
+  background: var(--brand-30);
+}
+
+.step-subtext {
+  font-size: 0.85em;
+  color: var(--text-secondary);
+}
+
+.step-urgent-text {
+  font-size: 0.85em;
+  color: var(--accent-10);
+}
+
+.chips-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.chip-btn {
+  background: var(--bg-60);
+  border: 1px solid var(--brand-30);
+  color: var(--brand-30);
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.84em;
+  cursor: pointer;
+}
+
+.official-reply-box {
+  display: none;
+  font-size: 0.88em;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 6px;
+}
+
+.center-helper {
+  font-size: 0.82em;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 6px;
+}
+
+.alert-success {
+  display: none;
+  background: #e6f7ef;
+  color: var(--status-ok);
+  border: 1px solid var(--status-ok);
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-top: 8px;
+}
